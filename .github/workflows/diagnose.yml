@@ -20,7 +20,8 @@ jobs:
         run: |
           $PSNativeCommandUseErrorActionPreference = $false
           $start = Get-Date
-          $exe = (Get-ChildItem target/debug/deps/rip_audio-*.exe | Select-Object -First 1).FullName
+          $exe = cargo test --locked -p rip-audio --lib --no-run --message-format=json | ForEach-Object { ($_ | ConvertFrom-Json).executable } | Where-Object { $_ } | Select-Object -Last 1
+          if (!$exe) { throw 'Cargo reported no executable' }
           $cases = @(& $exe --list | Where-Object { $_ -match ': test$' } | ForEach-Object { $_ -replace ': test$','' })
           if ($cases.Count -lt 1) { throw 'No tests found' }
           $failures = @()
