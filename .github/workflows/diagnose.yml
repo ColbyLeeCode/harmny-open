@@ -1,0 +1,51 @@
+name: Windows audio isolation
+on:
+  push:
+    branches: [diagnostic/windows-audio]
+permissions:
+  contents: read
+jobs:
+  isolate:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Compile audio tests
+        run: cargo test --locked -p rip-audio --lib --no-run
+      - name: Compare separate processes, sequential tests and parallel tests
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          $start = Get-Date
+          $exe = (Get-ChildItem target/debug/deps/rip_audio-*.exe | Select-Object -First 1).FullName
+          $cases = @(& $exe --list | Where-Object { $_ -match ': test$' } | ForEach-Object { $_ -replace ': test$','' })
+          if ($cases.Count -lt 1) { throw 'No tests found' }
+          $failures = @()
+          function Invoke-AudioCheck($label, $options) {
+            $result = & $exe @options 2>&1
+            $code = $LASTEXITCODE
+            Write-Host "$label exit=$code"
+            if ($code -ne 0) {
+              $script:failures += $label
+              $result | Select-Object -Last 6 | Write-Host
+            }
+          }
+          foreach ($case in $cases) { Invoke-AudioCheck $case @('--exact',$case) }
+          foreach ($group in 'devices','codec','dsp') {
+            Invoke-AudioCheck $group @("tests::${group}::")
+          }
+          Invoke-AudioCheck serial @('--test-threads=1','--nocapture')
+          Invoke-AudioCheck normal @('--nocapture')
+          Invoke-AudioCheck noDevices @('--skip','tests::devices::')
+          Invoke-AudioCheck noWatcher @('--skip','device_watcher_starts_and_stops')
+          if ($failures.Count) {
+            Start-Sleep -Seconds 3
+            Get-WinEvent -FilterHashtable @{LogName='Application';Id=1000;StartTime=$start} -ErrorAction SilentlyContinue |
+              Where-Object { $_.Properties[0].Value -like 'rip_audio*' } |
+              ForEach-Object { Write-Host "Fault module $($_.Properties[3].Value) offset $($_.Properties[7].Value)" }
+            throw "Failed checks $failures"
+          }
+          exit 0
