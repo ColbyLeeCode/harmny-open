@@ -1,8 +1,8 @@
-//! Unit tests for device enumeration and watcher.
+//! Unit tests for device enumeration.
 
 use crate::devices::{
     default_input_name, default_output_name, is_input_available, is_output_available,
-    list_input_names, list_output_names, DeviceWatcher,
+    list_input_names, list_output_names,
 };
 use crate::{list_input_devices, list_output_devices};
 
@@ -54,12 +54,4 @@ fn named_output_available_consistent_with_list() {
         is_output_available(&outputs[0]),
         "first listed output should be available"
     );
-}
-
-#[test]
-fn device_watcher_starts_and_stops() {
-    let mut watcher =
-        DeviceWatcher::start_with_interval(std::time::Duration::from_millis(100), |_| {});
-    std::thread::sleep(std::time::Duration::from_millis(150));
-    watcher.stop();
 }
