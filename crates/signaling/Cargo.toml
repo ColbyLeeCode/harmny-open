@@ -1,0 +1,27 @@
+[package]
+license.workspace = true
+publish = false
+name = "rip-signaling"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+rip-identity = { path = "../identity" }
+axum = { version = "0.8", features = ["ws"] }
+tokio = { version = "1", features = ["full"] }
+tower-http = { version = "0.6", features = ["cors"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+uuid = { version = "1", features = ["v4"] }
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+futures = "0.3"
+hmac = "0.12"
+sha1 = "0.10"
+base64 = "0.22"
+rand = "0.8"
+
+[dev-dependencies]
+tokio-tungstenite = "0.28"

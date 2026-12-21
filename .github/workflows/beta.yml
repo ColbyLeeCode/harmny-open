@@ -1,0 +1,62 @@
+name: Beta packages
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, platform: windows-x64 }
+          - { os: macos-15, platform: macos-arm64 }
+          - { os: macos-15-intel, platform: macos-x64 }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo build --release --locked -p rip-gui -p rip-signaling
+      - name: Windows archive
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory bundle
+          Copy-Item target/release/rip-gui.exe bundle/Harmny.exe
+          Copy-Item target/release/rip-signaling.exe,LICENSE,THIRD_PARTY.md,README.md,SECURITY.md bundle
+          Compress-Archive -Path bundle/* -DestinationPath Harmny-windows-x64.zip
+      - name: Mac application
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          set -eu
+          case "${{ matrix.platform }}:$(uname -m)" in
+            macos-arm64:arm64|macos-x64:x86_64) ;;
+            *) exit 1 ;;
+          esac
+          app=bundle/Harmny.app/Contents
+          mkdir -p "$app/MacOS"
+          cp target/release/rip-gui "$app/MacOS/Harmny"
+          cp target/release/rip-signaling LICENSE THIRD_PARTY.md README.md SECURITY.md bundle/
+          cat > "$app/Info.plist" <<'PLIST'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <plist version="1.0"><dict>
+          <key>CFBundleName</key><string>Harmny</string>
+          <key>CFBundleExecutable</key><string>Harmny</string>
+          <key>CFBundleIdentifier</key><string>io.github.colbyleecode.harmny-open</string>
+          <key>CFBundlePackageType</key><string>APPL</string>
+          <key>CFBundleVersion</key><string>1</string>
+          <key>CFBundleShortVersionString</key><string>0.1.3</string>
+          <key>NSMicrophoneUsageDescription</key><string>Harmny uses your microphone for voice calls and audio tests.</string>
+          </dict></plist>
+          PLIST
+          plutil -lint "$app/Info.plist"
+          codesign --force --sign - bundle/Harmny.app
+          codesign --verify bundle/Harmny.app
+          ditto -c -k --sequesterRsrc bundle Harmny-${{ matrix.platform }}.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Harmny-${{ matrix.platform }}
+          path: Harmny-*.zip
+          if-no-files-found: error

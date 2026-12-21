@@ -1,0 +1,19 @@
+[package]
+license.workspace = true
+publish = false
+name = "rip-audio"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+cpal = "0.15"
+opus = "0.3"
+rubato = "0.15"
+ringbuf = "0.5.2"
+rustfft = "6"
+tracing = "0.1"
+anyhow = "1"
+
+[dev-dependencies]
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+ctrlc = "3"

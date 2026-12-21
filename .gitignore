@@ -1,0 +1,52 @@
+# Rust / Cargo
+/target
+**/*.rs.bk
+
+# Build artifacts
+*.exe
+*.pdb
+*.dll
+*.so
+*.dylib
+/signal
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# IDE / editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs & debug
+*.log
+coverage/
+*.profraw
+*.profdata
+
+# Keep local identities, access files and captured sessions out of commits.
+.cursor/
+.codex/
+harmny-community/
+profiles/
+credentials/
+*.b64
+*.sdp
+*.pfx
+*.p12
+*.minisign.key
+beta-keys*
+beta_keys.txt
+*.zip
+*.wav
+*.pcap*

@@ -1,0 +1,42 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - run: cargo fmt --all -- --check
+      - run: cargo clippy --locked --workspace --all-targets
+      - run: cargo build --locked --workspace
+      - run: cargo test --locked --workspace
+
+  signaling:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check the signaling container
+        run: |
+          docker build -t harmny-ci .
+          id=$(docker run -d --rm -p 127.0.0.1:8080:8080 harmny-ci)
+          trap 'docker stop "$id"' EXIT
+          response=$(curl --retry 5 --retry-connrefused --fail --silent --show-error http://127.0.0.1:8080/api/groups)
+          test "$response" = '[]'

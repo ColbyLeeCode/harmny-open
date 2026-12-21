@@ -1,0 +1,9 @@
+pub mod controls;
+pub mod diagnostics;
+pub mod home;
+pub mod in_call;
+pub mod profile;
+pub mod settings;
+pub mod sidebar;
+pub mod voice_wizard;
+pub mod widgets;

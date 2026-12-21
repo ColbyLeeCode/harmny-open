@@ -1,0 +1,27 @@
+[package]
+license.workspace = true
+publish = false
+name = "rip-sfu"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+rip-transport = { path = "../transport" }
+str0m = { version = "0.26", default-features = false, features = ["rust-crypto"] }
+tokio = { version = "1", features = ["full"] }
+tracing = "0.1"
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+
+[dev-dependencies]
+rip-audio = { path = "../audio" }
+rip-e2ee = { path = "../e2ee" }
+rip-signaling = { path = "../signaling" }
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+ctrlc = "3"
+clap = { version = "4", features = ["derive"] }
+ringbuf = "0.5.2"
+tokio-tungstenite = "0.28"
+futures = "0.3"

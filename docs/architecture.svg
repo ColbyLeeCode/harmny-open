@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 438" width="960" height="438" role="img" aria-labelledby="title desc">
+  <title id="title">One channel, three participants</title>
+  <desc id="desc">Mira, Theo and Jules contact the signaling service. Mira temporarily hosts the SFU. Audio travels between each guest and Mira, directly or through a TURN relay.</desc>
+  <defs>
+    <linearGradient id="warm" x2="1" y2="1">
+      <stop stop-color="#482117"/><stop offset="1" stop-color="#31161f"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="5" markerHeight="5" refX="8" refY="5" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#fb923c"/>
+    </marker>
+  </defs>
+  <rect width="960" height="438" rx="20" fill="#100e0d"/>
+  <g font-family="Segoe UI, Arial, sans-serif" text-anchor="middle" fill="#fafaf9">
+    <path d="M315 85H147V213M645 85H813V213M480 134V198" fill="none" stroke="#c4b5fd" stroke-width="2.5" stroke-dasharray="7 6"/>
+    <rect x="315" y="36" width="330" height="98" rx="16" fill="#231e30" stroke="#a78bfa"/>
+    <text x="480" y="77" font-size="23" font-weight="600">Signaling service</text>
+    <text x="480" y="106" font-size="17" fill="#ddd6fe">Invites, sessions and host selection</text>
+    <g fill="#211e1c" stroke="#635950">
+      <rect x="42" y="213" width="210" height="106" rx="16"/>
+      <rect x="708" y="213" width="210" height="106" rx="16"/>
+    </g>
+    <rect x="348" y="198" width="264" height="136" rx="18" fill="url(#warm)" stroke="#fb923c" stroke-width="2"/>
+    <g font-size="24" font-weight="600">
+      <text x="147" y="260">Theo</text><text x="813" y="260">Jules</text>
+      <text x="480" y="268">Mira</text>
+    </g>
+    <text x="480" y="233" fill="#fdba74" font-size="14" font-weight="700" letter-spacing="2">CALL HOST</text>
+    <g font-size="17" fill="#e7e5e4">
+      <text x="147" y="288">Participant</text><text x="813" y="288">Participant</text>
+      <text x="480" y="300">Temporary voice SFU</text>
+    </g>
+    <g stroke="#fb923c" stroke-width="3.5" marker-start="url(#arrow)" marker-end="url(#arrow)">
+      <path d="M268 266H332"/><path d="M628 266H692"/>
+    </g>
+    <path d="M42 360H918" stroke="#393430"/>
+    <path d="M140 395h48" stroke="#c4b5fd" stroke-width="3" stroke-dasharray="7 6"/>
+    <path d="M429 395h48" stroke="#fb923c" stroke-width="3"/>
+    <g font-size="18" text-anchor="start" fill="#e7e5e4">
+      <text x="202" y="401">Session coordination</text>
+      <text x="491" y="401">Audio, direct or via a TURN relay</text>
+    </g>
+  </g>
+</svg>

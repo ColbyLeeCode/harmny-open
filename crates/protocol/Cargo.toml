@@ -1,0 +1,9 @@
+[package]
+license.workspace = true
+publish = false
+name = "rip-protocol"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }

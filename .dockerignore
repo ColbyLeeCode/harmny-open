@@ -1,0 +1,16 @@
+**
+!Cargo.toml
+!Cargo.lock
+!.cargo/
+!.cargo/config.toml
+!crates/
+!crates/*/
+!crates/*/Cargo.toml
+!crates/*/build.rs
+!crates/*/src/
+!crates/*/src/**/*.rs
+!crates/*/src/*.rs
+!crates/*/examples/
+!crates/*/examples/*.rs
+!crates/*/tests/
+!crates/*/tests/*.rs
